@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Front Office Dashboard</title>
+    <link rel="stylesheet" href="/styles/styles.css">
+    <link rel="manifest" href="/public/manifest.webmanifest">
+</head>
+<body class="light-mode">
+    <div class="header">
+        <img src="/assets/banner.png" alt="Dr. Charan Child Clinic">
+        <div class="nav-buttons">
+            <button onclick="window.location.href='/frontoffice.html'">Home</button>
+            <button onclick="toggleTheme()">Theme</button>
+            <button onclick="logout()">Logout</button>
+        </div>
+    </div>
+    <div class="container">
+        <h1>Front Office Dashboard</h1>
+        <div class="card-grid">
+            <a class="card" href="/bookings.html"><h2>Bookings</h2><p>Manual and online bookings, appointments</p></a>
+            <a class="card" href="/patients.html"><h2>Patients</h2><p>List and search patient records</p></a>
+            <a class="card" href="/booking-status.html"><h2>Booking Status</h2><p>View today's bookings</p></a>
+        </div>
+    </div>
+    <script src="/scripts/utils.js"></script>
+    <script>
+        function toggleTheme() { document.body.classList.toggle('dark-mode'); }
+        function logout() { window.location.href = '/login.html'; }
+    </script>
+</body>
+</html>

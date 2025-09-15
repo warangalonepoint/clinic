@@ -1,0 +1,59 @@
+{
+  "name": "Dr. Charan Child Clinic PWA",
+  "short_name": "Dr. Charan PWA",
+  "description": "A Progressive Web App for managing a child clinic.",
+  "start_url": "/login.html",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#1976D2",
+  "icons": [
+    {
+      "src": "/public/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/public/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ],
+  "related_applications": [],
+  "prefer_related_applications": false,
+  "scope": "/",
+  "shortcuts": [
+    {
+      "name": "Dashboard",
+      "short_name": "Dash",
+      "url": "/dashboard.html",
+      "icons": [
+        {
+          "src": "/public/icons/dashboard-icon.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "New Patient",
+      "short_name": "Patient",
+      "url": "/patients.html",
+      "icons": [
+        {
+          "src": "/public/icons/patient-icon.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "New Booking",
+      "short_name": "Booking",
+      "url": "/bookings.html",
+      "icons": [
+        {
+          "src": "/public/icons/booking-icon.png",
+          "sizes": "192x192"
+        }
+      ]
+    }
+  ]
+}

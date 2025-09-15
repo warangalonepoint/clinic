@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dr. Charan Child Clinic PWA</title>
+    <link rel="stylesheet" href="/styles/styles.css">
+    <link rel="manifest" href="/public/manifest.webmanifest">
+</head>
+<body class="light-mode">
+    <div class="header">
+        <img src="/assets/banner.png" alt="Dr. Charan Child Clinic">
+    </div>
+    <div class="container">
+        <h1>Welcome to Dr. Charan Child Clinic</h1>
+        <p>Your complete mobile-first solution for managing patient care, appointments, pharmacy, and clinic operations.</p>
+        <div class="card">
+            <h2>About the PWA</h2>
+            <p>This Progressive Web App is designed for offline access and provides a seamless experience for doctors, supervisors, and front office staff. All data is securely stored on your device and can be synchronized with a central server when an internet connection is available.</p>
+        </div>
+        <div class="card">
+            <a href="/login.html" class="button">Go to Login</a>
+        </div>
+    </div>
+    <script>
+        // Check if a user is already logged in (e.g., in a session or local storage)
+        // If so, redirect them to the appropriate dashboard
+        // For this demo, we'll just check for a simple flag
+        const loggedInUser = localStorage.getItem('loggedInUser');
+        if (loggedInUser) {
+            // In a real app, you'd check the user's role and redirect
+            // window.location.href = `/${loggedInUser}.html`;
+        }
+    </script>
+</body>
+</html>

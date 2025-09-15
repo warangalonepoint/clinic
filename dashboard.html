@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Dr. Charan Child Clinic</title>
+    <link rel="stylesheet" href="/styles/styles.css">
+    <link rel="manifest" href="/public/manifest.webmanifest">
+</head>
+<body class="light-mode">
+    <div class="header">
+        <img src="/assets/banner.png" alt="Dr. Charan Child Clinic">
+        <div class="nav-buttons">
+            <button onclick="window.location.href='/dashboard.html'">Home</button>
+            <button onclick="toggleTheme()">Theme</button>
+            <button onclick="logout()">Logout</button>
+            <button onclick="clearCache()">Clear Cache</button>
+        </div>
+    </div>
+    <div class="container">
+        <div class="card-grid">
+            <a class="card" href="/analytics.html"><h2>Analytics</h2><p>Pharmacy Sales, Booking Fees, Lab Services</p></a>
+            <a class="card" href="/booking-status.html"><h2>Booking Status</h2><p>Today's Bookings, Appointments</p></a>
+            <a class="card" href="/pharmacy.html"><h2>Pharmacy</h2><p>Sales, Stock, Reports</p></a>
+            <a class="card" href="/patients.html"><h2>Patients</h2><p>List, search, records</p></a>
+            <a class="card" href="/staff.html"><h2>Staff</h2><p>Roster, Attendance</p></a>
+            <a class="card" href="/settings.html"><h2>Settings</h2><p>PINs, Backup, Sync</p></a>
+        </div>
+    </div>
+    <script>
+        function toggleTheme() {
+            document.body.classList.toggle('dark-mode');
+        }
+        function logout() {
+            window.location.href = '/login.html';
+        }
+        function clearCache() {
+            if (confirm("Are you sure you want to clear all app data and caches? This cannot be undone.")) {
+                window.indexedDB.databases().then((dbs) => {
+                    dbs.forEach(db => { window.indexedDB.deleteDatabase(db.name); });
+                });
+                caches.keys().then(names => {
+                    for (const name of names) { caches.delete(name); }
+                });
+                alert('Cache and database cleared. Please reload the page.');
+                window.location.reload();
+            }
+        }
+    </script>
+</body>
+</html>

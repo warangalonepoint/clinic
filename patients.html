@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patients - Dr. Charan Child Clinic</title>
+    <link rel="stylesheet" href="/styles/styles.css">
+    <link rel="manifest" href="/public/manifest.webmanifest">
+    <script src="https://unpkg.com/html5-qrcode@2.3.4/dist/html5-qrcode.min.js"></script>
+</head>
+<body class="light-mode">
+    <div class="header">
+        <img src="/assets/banner.png" alt="Dr. Charan Child Clinic">
+        <div class="nav-buttons">
+            <button onclick="window.location.href='/dashboard.html'">Home</button>
+            <button onclick="toggleTheme()">Theme</button>
+            <button onclick="logout()">Logout</button>
+        </div>
+    </div>
+    <div class="container">
+        <h1>Patient Records</h1>
+        <div class="card">
+            <input type="text" id="patient-search" placeholder="Search by name, phone or ID">
+            <button type="button" id="scan-barcode-btn">Scan Barcode</button>
+            <div id="scanner-container" style="display:none; margin-top:1rem;">
+                <div id="reader"></div>
+            </div>
+            <div id="patient-list"></div>
+        </div>
+        <div class="card" id="patient-detail" style="display:none; margin-top: 1rem;">
+            <h2>Patient: <span id="patient-name"></span></h2>
+            <p>ID: <span id="patient-id"></span></p>
+            <label for="treatment-notes">Treatment Notes:</label>
+            <textarea id="treatment-notes" rows="5"></textarea>
+            <button id="voice-notes-btn" style="margin-top: 0.5rem;">🎙️ Voice to Text</button>
+            <button id="handwriting-notes-btn" style="margin-top: 0.5rem;">✍️ Handwriting Pad</button>
+            <div id="handwriting-pad" style="display:none; margin-top:1rem;">
+                <canvas id="handwriting-canvas" style="border: 1px solid #ccc;"></canvas>
+                <button id="save-handwriting-btn" style="margin-top: 0.5rem;">Save Handwriting</button>
+                <button id="clear-handwriting-btn" style="margin-top: 0.5rem;">Clear Pad</button>
+            </div>
+        </div>
+    </div>
+    <script type="module" src="/scripts/patients.js"></script>
+    <script>
+        function toggleTheme() { document.body.classList.toggle('dark-mode'); }
+        function logout() { window.location.href = '/login.html'; }
+    </script>
+</body>
+</html>

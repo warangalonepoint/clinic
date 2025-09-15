@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Dr. Charan Child Clinic</title>
+    <link rel="stylesheet" href="styles/styles.css">
+    <link rel="manifest" href="public/manifest.webmanifest">
+    <link rel="icon" href="public/favicon-48.png" type="image/png">
+    <script>
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('service-worker.js')
+                .then(reg => console.log('SW registered!', reg))
+                .catch(err => console.log('SW failed!', err));
+        }
+    </script>
+</head>
+<body class="light-mode">
+    <div class="container" style="max-width: 400px; text-align: center; padding-top: 5rem;">
+        <img src="assets/banner.png" alt="Dr. Charan Child Clinic" style="width: 100%; max-width: 300px;">
+        <div class="card" style="margin-top: 2rem;">
+            <h2>Dr. Charan Child Clinic</h2>
+            <form id="clinic-login-form">
+                <input type="password" id="clinic-pin" placeholder="Enter PIN" required>
+                <button type="submit" style="margin-top: 1rem;">Login</button>
+            </form>
+        </div>
+        <div class="card" style="margin-top: 1rem;">
+            <h2>Dr. Mrs. Charan</h2>
+            <form id="mrs-charan-login-form">
+                <input type="password" id="mrs-charan-pin" placeholder="Enter PIN (0000)" required>
+                <button type="submit" style="margin-top: 1rem;">Login</button>
+            </form>
+        </div>
+    </div>
+    <script type="module" src="scripts/auth.js"></script>
+</body>
+</html>

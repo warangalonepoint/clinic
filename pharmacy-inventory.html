@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inventory - Dr. Charan Child Clinic</title>
+    <link rel="stylesheet" href="/styles/styles.css">
+    <script src="https://unpkg.com/html5-qrcode@2.3.4/dist/html5-qrcode.min.js"></script>
+</head>
+<body class="light-mode">
+    <div class="header">
+        <img src="/assets/banner.png" alt="Dr. Charan Child Clinic">
+        <div class="nav-buttons">
+            <button onclick="window.history.back()">Back</button>
+            <button onclick="toggleTheme()">Theme</button>
+            <button onclick="logout()">Logout</button>
+        </div>
+    </div>
+    <div class="container">
+        <h1>Inventory Management</h1>
+        <div class="card">
+            <h2>Manage Stock</h2>
+            <form id="manage-stock-form">
+                <input type="text" id="item-barcode-input" placeholder="Scan or enter item barcode">
+                <button type="button" id="scan-inventory-qr-btn">Scan Item</button>
+                <div id="inventory-scanner-container" style="display:none;">
+                    <div id="inventory-reader"></div>
+                </div>
+            </form>
+            <div id="item-details" style="display:none; margin-top: 1rem;">
+                <h3>Item: <span id="item-name"></span></h3>
+                <p>Current Stock: <strong id="current-stock-qty"></strong></p>
+                <p>MRP: ₹<span id="item-mrp"></span></p>
+                <button id="add-stock-btn">Add Stock</button>
+                <button id="deduct-stock-btn">Deduct Stock</button>
+            </div>
+        </div>
+        <div class="card" style="margin-top: 1rem;">
+            <h2>Current Stock</h2>
+            <div id="stock-list"></div>
+        </div>
+        <div class="card" style="margin-top: 1rem;">
+            <h2>Near-Expiry Alerts</h2>
+            <div id="expiry-alerts-list"></div>
+        </div>
+    </div>
+    <script type="module" src="/scripts/pharmacy-inventory.js"></script>
+    <script>
+        function toggleTheme() { document.body.classList.toggle('dark-mode'); }
+        function logout() { window.location.href = '/login.html'; }
+    </script>
+</body>
+</html>

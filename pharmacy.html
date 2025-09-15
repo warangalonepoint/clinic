@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pharmacy - Dr. Charan Child Clinic</title>
+    <link rel="stylesheet" href="/styles/styles.css">
+    <link rel="manifest" href="/public/manifest.webmanifest">
+</head>
+<body class="light-mode">
+    <div class="header">
+        <img src="/assets/banner.png" alt="Dr. Charan Child Clinic">
+        <div class="nav-buttons">
+            <button onclick="window.history.back()">Back</button>
+            <button onclick="toggleTheme()">Theme</button>
+            <button onclick="logout()">Logout</button>
+        </div>
+    </div>
+    <div class="container">
+        <h1>Pharmacy</h1>
+        <div class="card-grid">
+            <a class="card" href="#billing"><h2>Billing</h2><p>Sale, Purchase, Returns</p></a>
+            <a class="card" href="#inventory"><h2>Inventory</h2><p>Stock, Batches, Near-expiry alerts</p></a>
+            <a class="card" href="#gst-compliance"><h2>GST & Compliance</h2><p>Reconciliation, Audit reports</p></a>
+            <a class="card" href="#reports"><h2>Reports & Analysis</h2><p>Sales, P&L, Inventory reports</p></a>
+            <a class="card" href="#accounts"><h2>Accounts</h2><p>Voucher entry, Ledgers</p></a>
+            <a class="card" href="#utilities"><h2>Utilities</h2><p>Item master, WhatsApp reminders</p></a>
+        </div>
+        
+        <div id="billing" class="module-content" style="margin-top: 2rem;">
+            <h2>Billing</h2>
+            <div class="card">
+                <form id="invoice-form">
+                    <label for="invoice-patient-id">Patient ID:</label>
+                    <input type="text" id="invoice-patient-id" required>
+                    <button type="button" id="scan-invoice-qr-btn">Scan QR</button>
+                    
+                    <h3>Invoice Items</h3>
+                    <div id="invoice-items-list"></div>
+                    <button type="button" id="add-invoice-item-btn">Add Item</button>
+
+                    <button type="submit" style="margin-top: 1rem;">Generate Invoice</button>
+                </form>
+            </div>
+        </div>
+    </div>
+    <script type="module" src="/scripts/pharmacy.js"></script>
+    <script>
+        function toggleTheme() { document.body.classList.toggle('dark-mode'); }
+        function logout() { window.location.href = '/login.html'; }
+    </script>
+</body>
+</html>
